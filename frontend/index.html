@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VaultLens</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+  </head>
+  <body>
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><img style="width: 35px; height: 35px;" src="https://img.icons8.com/?size=100&id=102645&format=png&color=BDF2E5" alt=""></div>
+          <div>
+            <h1 style="color: #2A3B42; font-size:large; padding-left:0px;">VaultLens</h1>
+          </div>
+        </div>
+
+        <label class="uploader" for="folderInput">
+          <input id="folderInput" type="file" webkitdirectory directory multiple>
+          <span class="upload-symbol" aria-hidden="true"></span>
+          <strong>Upload folder</strong>
+          <small>Files are sent to the local Python backend for AI analysis.</small>
+        </label>
+
+        <div class="status-card">
+          <span>Status</span>
+          <strong id="status">Backend check...</strong>
+          <small id="aiMode">Waiting for service</small>
+        </div>
+
+        <button class="secondary-button" id="demoButton" type="button">Run demo report</button>
+      </aside>
+
+      <section class="content">
+        <section class="hero">
+          <div>
+            <p class="eyebrow">AI-powered storage diagnosis</p>
+            <h2>Your folder, understood.</h2>
+          </div>
+          <div class="hero-copy">
+            <strong id="folderName">No folder selected</strong>
+            <span id="scanHint">Upload a folder to generate a backend AI report.</span>
+          </div>
+        </section>
+
+        <section class="metrics">
+          <article class="metric large">
+            <span>Digital Health Score</span>
+            <strong id="healthScore">--</strong>
+            <div class="meter"><i id="healthMeter"></i></div>
+          </article>
+          <article class="metric">
+            <span>Storage Waste</span>
+            <strong id="storageWaste">--</strong>
+            <small id="storageWastePercent">--</small>
+          </article>
+          <article class="metric">
+            <span>Duplicate Files</span>
+            <strong id="duplicateFiles">--</strong>
+            <small id="duplicateWaste">--</small>
+          </article>
+          <article class="metric">
+            <span>Important Docs</span>
+            <strong id="importantDocs">--</strong>
+            <small id="importantFolders">--</small>
+          </article>
+          <article class="metric">
+            <span>Safe To Archive</span>
+            <strong id="archiveFiles">--</strong>
+            <small id="archiveSize">--</small>
+          </article>
+        </section>
+
+        <section class="insight-row">
+          <article class="panel">
+            <div class="panel-title">
+              <div>
+                <p class="eyebrow">Executive readout</p>
+                <h3>What the AI found</h3>
+              </div>
+              <strong id="hoardingScore">--</strong>
+            </div>
+            <ul class="insights" id="insights"></ul>
+          </article>
+
+          <article class="panel">
+            <div class="panel-title">
+              <div>
+                <p class="eyebrow">Storage leaks</p>
+                <h3>Where space disappears</h3>
+              </div>
+              <strong id="leakPercent">--</strong>
+            </div>
+            <div class="bars" id="leakBars"></div>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">Duplicate detection</p>
+              <h3>Version clusters and exact copies</h3>
+            </div>
+            <span class="pill" id="duplicateSummary">No scan</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Group</th>
+                  <th>Versions</th>
+                  <th>Storage</th>
+                  <th>Confidence</th>
+                  <th>Examples</th>
+                </tr>
+              </thead>
+              <tbody id="duplicateRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="grid-two">
+          <article class="panel">
+            <div class="panel-title">
+              <div>
+                <p class="eyebrow">Forgotten important files</p>
+                <h3>Hidden documents</h3>
+              </div>
+              <span class="pill" id="importantSummary">0 found</span>
+            </div>
+            <ul class="file-list" id="importantList"></ul>
+          </article>
+
+          <article class="panel">
+            <div class="panel-title">
+              <div>
+                <p class="eyebrow">Lost memory recovery</p>
+                <h3>Worth revisiting</h3>
+              </div>
+              <span class="pill" id="memorySummary">0 found</span>
+            </div>
+            <ul class="file-list" id="memoryList"></ul>
+          </article>
+        </section>
+
+        <section class="grid-two">
+          <article class="panel">
+            <div class="panel-title">
+              <div>
+                <p class="eyebrow">Zombie files</p>
+                <h3>Safe archive candidates</h3>
+              </div>
+              <span class="pill" id="zombieSummary">0 stale</span>
+            </div>
+            <ul class="file-list" id="archiveList"></ul>
+          </article>
+
+          <article class="panel">
+            <div class="panel-title">
+              <div>
+                <p class="eyebrow">Folder chaos</p>
+                <h3>Worst organized folders</h3>
+              </div>
+              <strong id="chaosScore">--</strong>
+            </div>
+            <ul class="file-list" id="chaosList"></ul>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
